@@ -20,6 +20,13 @@ const razorpay = new Razorpay({
 
 */
 
+
+/*
+
+HOME ROUTE
+
+*/
+
 app.get("/", (req, res) => {
   res.send("ProjectVerse Backend Running");
 });
@@ -27,44 +34,104 @@ app.get("/", (req, res) => {
 
 /*
 
-PROJECT API
+PROJECT DATA
+
+*/
+
+let projects = [
+
+  {
+    id: 1,
+    title: "AI Resume Analyzer",
+    price: 799,
+    category: "AI",
+    description: "Resume analysis project using NLP",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995"
+  },
+
+  {
+    id: 2,
+    title: "E-commerce Web App",
+    price: 999,
+    category: "Web",
+    description: "Full stack ecommerce application",
+    image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
+  },
+
+  {
+    id: 3,
+    title: "Smart Home IoT",
+    price: 1299,
+    category: "IoT",
+    description: "IoT automation project",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
+  }
+
+];
+
+
+/*
+
+GET ALL PROJECTS
 
 */
 
 app.get("/projects", (req, res) => {
 
-  const projects = [
-
-    {
-      id: 1,
-      title: "AI Resume Analyzer",
-      price: 799,
-      category: "AI",
-      description: "Resume analysis project using NLP",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995"
-    },
-
-    {
-      id: 2,
-      title: "E-commerce Web App",
-      price: 999,
-      category: "Web",
-      description: "Full stack ecommerce application",
-      image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
-    },
-
-    {
-      id: 3,
-      title: "Smart Home IoT",
-      price: 1299,
-      category: "IoT",
-      description: "IoT automation project",
-      image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
-    }
-
-  ];
-
   res.json(projects);
+
+});
+
+
+/*
+
+ADD NEW PROJECT
+
+*/
+
+app.post("/projects", (req, res) => {
+
+  const newProject = {
+
+    id: Date.now(),
+
+    title: req.body.title,
+
+    price: req.body.price,
+
+    category: req.body.category,
+
+    description: req.body.description,
+
+    image: req.body.image
+
+  };
+
+  projects.push(newProject);
+
+  res.json({
+    message: "Project added successfully",
+    project: newProject
+  });
+
+});
+
+
+/*
+
+DELETE PROJECT
+
+*/
+
+app.delete("/projects/:id", (req, res) => {
+
+  const id = Number(req.params.id);
+
+  projects = projects.filter(p => p.id !== id);
+
+  res.json({
+    message: "Project deleted"
+  });
 
 });
 
@@ -102,6 +169,12 @@ app.post("/create-order", async (req, res) => {
 
 */
 
+
+/*
+
+SERVER
+
+*/
 
 app.listen(5000, () => {
   console.log("Server running on port 5000");
