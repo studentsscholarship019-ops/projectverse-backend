@@ -40,7 +40,8 @@ app.get("/projects", (req, res) => {
       title: "AI Resume Analyzer",
       price: 799,
       category: "AI",
-      description: "Resume analysis project using NLP"
+      description: "Resume analysis project using NLP",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995"
     },
 
     {
@@ -48,7 +49,8 @@ app.get("/projects", (req, res) => {
       title: "E-commerce Web App",
       price: 999,
       category: "Web",
-      description: "Full stack ecommerce application"
+      description: "Full stack ecommerce application",
+      image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
     },
 
     {
@@ -56,7 +58,8 @@ app.get("/projects", (req, res) => {
       title: "Smart Home IoT",
       price: 1299,
       category: "IoT",
-      description: "IoT automation project"
+      description: "IoT automation project",
+      image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
     }
 
   ];
