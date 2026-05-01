@@ -9,6 +9,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+
 /*
 
 UNCOMMENT LATER WHEN ADDING RAZORPAY
@@ -46,7 +47,8 @@ let projects = [
     price: 799,
     category: "AI",
     description: "Resume analysis project using NLP",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995"
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+    file: "ai-resume-analyzer.zip"
   },
 
   {
@@ -55,7 +57,8 @@ let projects = [
     price: 999,
     category: "Web",
     description: "Full stack ecommerce application",
-    image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4"
+    image: "https://images.unsplash.com/photo-1556740749-887f6717d7e4",
+    file: "ecommerce-webapp.zip"
   },
 
   {
@@ -64,7 +67,8 @@ let projects = [
     price: 1299,
     category: "IoT",
     description: "IoT automation project",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    file: "smart-home-iot.zip"
   }
 
 ];
@@ -103,7 +107,9 @@ app.post("/projects", (req, res) => {
 
     description: req.body.description,
 
-    image: req.body.image
+    image: req.body.image,
+
+    file: req.body.file
 
   };
 
@@ -132,6 +138,23 @@ app.delete("/projects/:id", (req, res) => {
   res.json({
     message: "Project deleted"
   });
+
+});
+
+
+/*
+
+DOWNLOAD PROJECT FILE
+
+*/
+
+app.get("/download/:file", (req, res) => {
+
+  const file = req.params.file;
+
+  const path = __dirname + "/downloads/" + file;
+
+  res.download(path);
 
 });
 
